@@ -15,14 +15,17 @@ interface FolderProps {
 }
 
 function Folder({ handleInsertNode = () => {}, explorer }: FolderProps) {
-    const {currentFile, setCurrentFile} = useCurrentFileStore();
+  const { currentFile, setCurrentFile } = useCurrentFileStore();
   const [expand, setExpand] = useState(false);
   const [showInput, setShowInput] = useState({
     visible: false,
     isFolder: false,
   });
 
-  const handleNewFolder = (e: React.MouseEvent<HTMLButtonElement>, isFolder: boolean) => {
+  const handleNewFolder = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    isFolder: boolean
+  ) => {
     e.stopPropagation();
     setExpand(true);
     setShowInput({
@@ -78,7 +81,9 @@ function Folder({ handleInsertNode = () => {}, explorer }: FolderProps) {
                 autoFocus
                 onKeyDown={onAddFolder}
                 onBlur={() => setShowInput({ ...showInput, visible: false })}
-                placeholder={showInput.isFolder ? "Folder name..." : "File name..."}
+                placeholder={
+                  showInput.isFolder ? "Folder name..." : "File name..."
+                }
               />
             </div>
           )}
@@ -95,17 +100,13 @@ function Folder({ handleInsertNode = () => {}, explorer }: FolderProps) {
     );
   } else {
     return (
-      <div 
-
-      onClick={()=>{
-        
-        setCurrentFile(explorer)
-        console.log("Current file set to:", explorer)
-    
-    }
-    }
-      
-      className="file p-2 hover:bg-gray-700 rounded cursor-pointer text-gray-300">
+      <div
+        onClick={() => {
+          setCurrentFile(explorer);
+          console.log("Current file set to:", explorer);
+        }}
+        className="file p-2 hover:bg-gray-700 rounded cursor-pointer text-gray-300"
+      >
         📄 {explorer.name}
       </div>
     );

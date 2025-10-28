@@ -363,7 +363,7 @@ export async function POST(req: Request) {
     const { prompt } = await req.json();
 
     const result = await streamObject({
-      model: google("models/gemini-2.5-pro"),
+      model: google("models/gemini-2.5-flash"),
       schema: ProjectSchema,
       prompt: Prompt(prompt),
     });

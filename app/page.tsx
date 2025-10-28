@@ -7,8 +7,8 @@ const page = () => {
   return (
     <div>
       <Home/>
-      <MainExplorer/>
-      <CodeEditorNew/>
+      {/* <MainExplorer/>
+      <CodeEditorNew/> */}
 
     </div>
   )

@@ -7,6 +7,8 @@ import ChatBox from "./ChatBox";
 import WebContainers from "./Webcontainers";
 import Deploy from "./Deploy";
 import AiInput from "./AiInput";
+import MainExplorer from "./FileExplorer/MainExplorer";
+import CodeEditorNew from "./CodeEditor/CodeEditorNew";
 
 const Home = () => {
   const { object, submit, isLoading, stop, error } = useObject({
@@ -28,21 +30,37 @@ const Home = () => {
     <div className="h-dvh p-2">
       <PanelGroup direction="horizontal">
         <Panel>
-          {/* <ChatBox
+          <ChatBox
             object={object}
             submit={submit}
             isLoading={isLoading}
             stop={stop}
-          /> */}
-          <AiInput />
+          />
+          {/* <AiInput /> */}
         </Panel>
         <PanelResizeHandle className="w-2 bg-blue-300" />
         <Panel>
           {/* ⭐ Pass isLoading prop */}
           <div className="p-4 space-y-4">
-            <Deploy />
+            {/* <Deploy /> */}
+            <PanelGroup direction="horizontal">
+              <Panel>
+                <PanelGroup direction="horizontal">
+                  <Panel>
+                    <MainExplorer object={object} />
+                  </Panel>
+                  <PanelResizeHandle className="w-2 bg-blue-300" />
+                  <Panel>
+                    <CodeEditorNew />
+                  </Panel>
+                </PanelGroup>
+              </Panel>
+              <PanelResizeHandle className="w-2 bg-blue-300" />
 
-            <WebContainers object={object} isLoading={isLoading} />
+              {/* <Panel>
+                <WebContainers object={object} isLoading={isLoading} />
+              </Panel> */}
+            </PanelGroup>
           </div>
         </Panel>
       </PanelGroup>

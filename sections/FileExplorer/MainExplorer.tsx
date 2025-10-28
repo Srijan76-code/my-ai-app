@@ -1,9 +1,7 @@
 "use client";
-import explorer from "@/data/folderData";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Folder from "./Folder";
-
-
+import buildExplorerFromBoilerplate from "@/app/_components/demo";
 
 interface ExplorerItem {
   id: string;
@@ -12,13 +10,55 @@ interface ExplorerItem {
   items?: ExplorerItem[];
 }
 
-export default function MainExplorer() {
-  const [explorerData, setExplorerData] = useState<ExplorerItem>(explorer);
+type AiFile = {
+  path: string;
+  contents: string;
+};
 
+interface ObjectWithFiles {
+  object?: { files: AiFile[] };
+}
+
+export default function MainExplorer({ object }: ObjectWithFiles) {
+  const [explorerData, setExplorerData] = useState<ExplorerItem | null>(null);
+
+  // Update explorer whenever object.files changes
+  useEffect(() => {
+
+    if (!object?.files || object.files.length === 0) {
+      console.log("No files yet, clearing explorer");
+      setExplorerData(null);
+      return;
+    }
+
+    console.log("Building explorer from", object.files.length, "files");
+    const newData = buildExplorerFromBoilerplate(object.files, {
+      rootName: "files",
+    });
+    console.log("Explorer built:", newData);
+    setExplorerData(newData);
+  }, [object?.files?.length]); // Re-run when file count changes
+
+  console.log("MainExplorer render - explorerData:", explorerData);
 
   return (
     <div className="min-h-screen bg-gray-900 p-4">
-      <Folder explorer={explorerData} />
+      {explorerData ? (
+        <>
+          <div className="text-sm text-gray-400 mb-2">
+            Files: {object?.files?.length || 0}
+          </div>
+          <Folder explorer={explorerData} />
+        </>
+      ) : (
+        <div className="text-gray-500 text-center py-8">
+          {object?.files?.length === 0 ? (
+            "Waiting for files..."
+          ) : (
+            "No files generated yet"
+          )}
+        </div>
+      )}
     </div>
   );
 }
